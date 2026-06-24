@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "489539621265",
+    "project_id": "scan-slam-bachelor-25",
+    "storage_bucket": "scan-slam-bachelor-25.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:489539621265:android:bf90d95f80388c38820a30",
+        "android_client_info": {
+          "package_name": "com.example.slam_test"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKAh0Z8CLxtzJ__MlrVaJXlRGgv-P3fc0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(resourceData) {
+      return isSignedIn() && resourceData.userId == request.auth.uid;
+    }
+
+    function layoutData(layoutId) {
+      return get(/databases/$(database)/documents/layouts/$(layoutId)).data;
+    }
+
+    // Layouts (owned by userId)
+    match /layouts/{layoutId} {
+      // Anyone can read layouts (public reads).
+      allow read: if true;
+
+      // Create requires auth and userId set to caller.
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid;
+
+      // Updates/deletes only by owner of the layout.
+      allow update, delete: if isOwner(resource.data);
+
+      // Racks/objects/subcollections scoped to a layout: owner writes, public reads.
+      match /{collectionId}/{docId} {
+        allow read: if true;
+        // Allow any signed-in user to write to subcollections under a layout.
+        allow write: if isSignedIn();
+      }
+    }
+
+    // Temporary dev namespace: unauthenticated access allowed until the cutoff date.
+    match /dev/{document=**} {
+      allow read, write: if request.time < timestamp.date(2026, 1, 31);
+    }
+
+    // Per-user data (e.g., liked layouts)
+    match /users/{userId}/{document=**} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

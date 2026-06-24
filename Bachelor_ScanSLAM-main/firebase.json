@@ -1,0 +1,42 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "scan-slam-bachelor-25",
+          "appId": "1:489539621265:android:bf90d95f80388c38820a30",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "scan-slam-bachelor-25",
+          "appId": "1:489539621265:ios:3a19a030299360b3820a30",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "macos": {
+        "default": {
+          "projectId": "scan-slam-bachelor-25",
+          "appId": "1:489539621265:ios:3a19a030299360b3820a30",
+          "uploadDebugSymbols": false,
+          "fileOutput": "macos/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "scan-slam-bachelor-25",
+          "configurations": {
+            "android": "1:489539621265:android:bf90d95f80388c38820a30",
+            "ios": "1:489539621265:ios:3a19a030299360b3820a30",
+            "macos": "1:489539621265:ios:3a19a030299360b3820a30"
+          }
+        }
+      }
+    }
+  },
+  "storage": {
+    "rules": "storage.rules"
+  }
+}

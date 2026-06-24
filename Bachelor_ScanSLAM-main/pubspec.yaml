@@ -1,0 +1,59 @@
+name: slam_test
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  # Use a broader SDK range compatible with your Flutter version
+  sdk: '>=3.9.0 <4.0.0' # Adjust lower bound based on 'flutter --version'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Core State Management & Navigation
+  flutter_hooks: ^0.21.3+1
+  flutter_riverpod: ^3.0.3 # Keep for generated providers
+  hooks_riverpod: ^3.0.3
+  riverpod_annotation: ^3.0.3
+  go_router: ^16.2.5
+
+  # Firebase (aligned versions)
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.6.12
+  firebase_storage: ^12.3.4
+  # firebase_auth: ^6.1.1 # Keep if you plan to add auth soon
+  floor_plan_builder: ^0.0.1
+  # 3D Viewer (Current attempt)
+  flutter_viewer_usdz: ^0.0.6
+  flutter_roomplan: ^1.0.7
+
+  # Utilities
+  vector_math: ^2.1.4
+  path_provider: ^2.1.5
+  json_annotation: ^4.9.0
+  uuid: ^4.0.0
+  cupertino_icons: ^1.0.2 # Usually included by default
+  mobile_scanner: ^7.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.11
+  riverpod_generator: ^3.0.3 # Matches riverpod_annotation
+  flutter_launcher_icons: ^0.14.1
+
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ # Ensure your cube.glb is here if needed by other viewers
+    - assets/icon/ # For launcher icons
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"

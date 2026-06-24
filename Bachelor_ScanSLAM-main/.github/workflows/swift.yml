@@ -1,0 +1,31 @@
+name: Flutter iOS Simulator Build
+
+on:
+  push:
+    branches: [ main, development ]
+  pull_request:
+    branches: [ main, development ]
+
+jobs:
+  build-ios-simulator:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Optional: flutter analyze is already covered in the Linux workflow.
+      # - name: Analyze
+      #   run: flutter analyze
+
+      - name: Build iOS app for simulator (no codesign)
+        run: flutter build ios --simulator --no-codesign
